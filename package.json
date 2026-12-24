@@ -1,7 +1,8 @@
 {
+  "private": true,
+  "description": "Build-time dependencies of the website (see .github/workflows/Deploy.yml)",
   "dependencies": {
-    "cheerio": "^1.1.2",
-    "highlight.js": "^11.11.1",
-    "lunr": "^2.3.9"
+    "highlight.js": "11.8.0",
+    "lunr": "2.3.9"
   }
 }
