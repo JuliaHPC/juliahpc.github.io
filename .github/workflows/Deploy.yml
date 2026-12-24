@@ -31,17 +31,18 @@ jobs:
     #   (code highlighting + katex prerendering).
     #   Then the environment is activated and instantiated to install all
     #   Julia packages which may be required to successfully build your site.
-    #   The last line should be `optimize()` though you may want to give it
+    #   Then `optimize()` builds the site, though you may want to give it
     #   specific arguments, see the documentation or ?optimize in the REPL.
+    #   Finally, `lunr()` builds the search index from the generated pages (so
+    #   it must run after `optimize()`) and the index is copied into the site.
     - run: julia -e '
             cd("website");
             using Pkg; Pkg.activate("."); Pkg.instantiate();
-            using NodeJS; run(`$(npm_cmd()) install highlight.js`);
-            run(`$(npm_cmd()) install lunr`);
-            run(`$(npm_cmd()) install cheerio`);
+            using NodeJS; run(`$(npm_cmd()) ci`);
             using Franklin;
+            optimize();
             lunr();
-            optimize()'
+            cp("_libs/lunr/lunr_index.js", "__site/libs/lunr/lunr_index.js"; force=true)'
     - name: Build and Deploy
       uses: JamesIves/github-pages-deploy-action@releases/v3
       with:
